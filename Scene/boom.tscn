@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cwn2a8i4vs52q"]
+
+[ext_resource type="Script" uid="uid://cmymnt7woudix" path="res://Scripts/boom.gd" id="1_ybnr1"]
+[ext_resource type="Texture2D" uid="uid://8ek353g5e10a" path="res://Bomb_Off.png" id="2_x08q8"]
+[ext_resource type="Texture2D" uid="uid://ce11a6r2jh5rt" path="res://Boooooom_52x56.png" id="3_d8hvp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7bjp"]
+atlas = ExtResource("2_x08q8")
+region = Rect2(0, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwf84"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(0, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nyhc"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(52, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulyqe"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(104, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cie3a"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(156, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmo73"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(208, 0, 52, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xspj"]
+atlas = ExtResource("3_d8hvp")
+region = Rect2(260, 0, 52, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0w3ty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7bjp")
+}],
+"loop": true,
+"name": &"bomb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwf84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nyhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulyqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cie3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmo73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xspj")
+}],
+"loop": false,
+"name": &"boom",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sbgte"]
+radius = 5.0990186
+
+[node name="Area2D" type="Area2D" unique_id=295003931]
+script = ExtResource("1_ybnr1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=323762163]
+position = Vector2(2.7800002, -11.159992)
+scale = Vector2(0.47000003, 0.505714)
+sprite_frames = SubResource("SpriteFrames_0w3ty")
+animation = &"bomb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=128946681]
+position = Vector2(3, -9.999996)
+shape = SubResource("CircleShape2D_sbgte")

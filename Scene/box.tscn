@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://jshq6di4hnl3"]
+
+[ext_resource type="Script" uid="uid://cjhkm5ioqqykp" path="res://Scripts/box.gd" id="1_3n43a"]
+[ext_resource type="Texture2D" uid="uid://diwwdq07lmynl" path="res://Idle.png" id="2_jjbh2"]
+[ext_resource type="Texture2D" uid="uid://xfmm8r7olmh8" path="res://Kings and Pigs/Box Pieces 4.png" id="3_amiuo"]
+[ext_resource type="Texture2D" uid="uid://d3i2aj7l8ya5s" path="res://Hit (28x24).png" id="4_wj1a8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3d203"]
+size = Vector2(100, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jpco"]
+atlas = ExtResource("3_amiuo")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e45e"]
+atlas = ExtResource("4_wj1a8")
+region = Rect2(0, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjv1c"]
+atlas = ExtResource("4_wj1a8")
+region = Rect2(28, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv0pn"]
+atlas = ExtResource("4_wj1a8")
+region = Rect2(56, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n43a"]
+atlas = ExtResource("2_jjbh2")
+region = Rect2(0, 0, 22, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yyge5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jpco")
+}],
+"loop": false,
+"name": &"broke",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e45e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjv1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pv0pn")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n43a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="box" type="StaticBody2D" unique_id=1325195956]
+scale = Vector2(0.08, 0.08)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_3n43a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342943192]
+shape = SubResource("RectangleShape2D_3d203")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1045083916]
+position = Vector2(3, -4.0000005)
+scale = Vector2(9.200001, 8.75)
+sprite_frames = SubResource("SpriteFrames_yyge5")
+animation = &"idle"

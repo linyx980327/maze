@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ibkd5aggw7r0"]
+
+[ext_resource type="Texture2D" uid="uid://bwo7fp4ha0j4l" path="res://burning_start_1.png" id="1_rjp7j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj3yc"]
+atlas = ExtResource("1_rjp7j")
+region = Rect2(0, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6xcc"]
+atlas = ExtResource("1_rjp7j")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5nej"]
+atlas = ExtResource("1_rjp7j")
+region = Rect2(48, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kccep"]
+atlas = ExtResource("1_rjp7j")
+region = Rect2(72, 0, 24, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r2yji"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj3yc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6xcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5nej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kccep")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="fire_white" type="AnimatedSprite2D" unique_id=578130983]
+sprite_frames = SubResource("SpriteFrames_r2yji")
+animation = &"Idle"
+autoplay = "Idle"
+frame = 3
+frame_progress = 0.2737555
